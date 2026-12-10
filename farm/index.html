@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grandparents’ farm — Medina Tales</title>
+<meta name="description" content="An English learning game: every mistake is a seed, every correction makes the farm bloom.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="gl" hidden></canvas>
+<div id="nogl" class="card notice" hidden>3D is not available on this device or browser. You can still play with the buttons at the bottom. 🌱</div>
+
+<!-- ============ LOGIN ============ -->
+<section id="login" class="scenery">
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="hills" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 230 C 240 150 420 170 640 220 C 860 270 1080 150 1440 200 L1440 400 L0 400Z" fill="#8fd26f"/>
+    <path d="M0 290 C 300 230 520 250 760 300 C 1000 350 1220 260 1440 280 L1440 400 L0 400Z" fill="#6cbf59"/>
+    <path d="M0 340 C 260 310 560 320 820 350 C 1060 375 1260 330 1440 335 L1440 400 L0 400Z" fill="#59ad4c"/>
+  </svg>
+  <div class="floaters" aria-hidden="true"><i>🌱</i><i>🌸</i><i>🍃</i><i>🌼</i><i>🌱</i><i>🍃</i></div>
+  <div class="card login-card">
+    <div class="logo" aria-hidden="true"><span>🌾</span><span>🐄</span><span>🌻</span></div>
+    <h1>Grandparents’ Farm</h1>
+    <p class="tag">Spring in the Moroccan countryside with Jeddi and Jedda. Every mistake is a seed — fix it and watch the farm bloom.</p>
+    <label for="name">What should we call you?</label>
+    <input id="name" maxlength="16" autocomplete="off" placeholder="Your name, e.g. Amine or Salma">
+    <div class="seg" id="gseg" role="radiogroup" aria-label="Jedda calls you">
+      <button type="button" role="radio" aria-checked="true" data-g="m">habibi 👦🏽 (boy)</button>
+      <button type="button" role="radio" aria-checked="false" data-g="f">habibti 👧🏽 (girl)</button>
+    </div>
+    <div class="err" id="lerr" role="alert"></div>
+    <button class="btn big" id="go">Enter the farm →</button>
+    <p class="small">No account and no password: just your name.</p>
+  </div>
+</section>
+
+<!-- ============ STUDENT: FARM ============ -->
+<main id="farm" class="overlay" hidden>
+  <header class="hud glass">
+    <div class="who"><span class="avatar" id="avatar" aria-hidden="true">🧑‍🌾</span><div><h2 id="hello"></h2><small id="xpt"></small></div></div>
+    <div class="lvl"><div class="bar" role="progressbar" aria-label="Farm level progress" id="xpbar"><i id="xp" style="width:0"></i></div></div>
+    <div class="chips"><span class="chip" id="cPts"></span><span class="chip" id="cErr"></span><button class="btn sun sm" id="dailyBtn">📅 Today</button><button class="btn alt sm" id="cityBtn">🏙 Go to Fez</button><button class="btn alt sm" id="out1">Change player</button></div>
+  </header>
+  <div id="labels"></div>
+  <nav class="dock glass" aria-label="Places on the farm">
+    <p id="legend">Drag to look around · scroll or pinch to zoom · click a place to start. Every mistake is a seed 🌰 → sprout 🌱 → ripe once corrected. Your ⭐ stars buy outfits and perks in the Fez star shop.</p>
+    <div id="zlist"></div>
+  </nav>
+</main>
+
+<!-- Grammar Barn / Vocabulary Garden page -->
+<main id="zpage" class="overlay" hidden>
+  <header class="hud glass"><button class="btn alt sm" id="back">← Back to the farm</button><h2 id="ztitle"></h2><div class="chips"><span class="chip" id="zPts"></span><span class="chip" id="zErr"></span></div></header>
+  <div class="card glass zcard"><div class="zhead"><button class="btn" id="zplay">Start the challenge</button><p id="zhint"></p></div><div id="zlist2"></div></div>
+</main>
+
+<div id="modal" hidden><div id="mbox" class="card" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="mclose" aria-label="Close">✕</button><div id="mcont"></div></div></div>
+<div id="toast" hidden role="status"></div>
+<div id="travel" hidden><div class="tmsg">To Fez!<small>Taking a grand taxi to the old medina…</small></div><div class="road"></div><div class="taxi">🚕</div></div>
+
+<script src="../js/lib/three.min.js"></script>
+<script src="../js/lib/OrbitControls.js"></script>
+<script src="../js/data/words.js"></script>
+<script src="js/data/content.js"></script>
+<script src="../js/writing-checker.js"></script>
+<script src="../js/profile.js"></script>
+<script src="../js/people.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world3d.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
